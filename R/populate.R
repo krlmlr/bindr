@@ -34,8 +34,10 @@ create_env <- function(names, fun, ..., .envir = parent.frame(), .enclos = paren
 populate_env <- function(env, names, fun, ..., .envir = parent.frame()) {
   names <- check_names(names)
 
-  existing <- as.list(env)
-  collisions <- fast_intersect(names, names(existing))
+  collisions <- fast_intersect(
+    vapply(names, as.character, character(1L)),
+    existing_names(env)
+  )
   if (length(collisions) > 0) {
     stop(
       "Not creating bindings for existing variables: ",
@@ -50,6 +52,12 @@ populate_env <- function(env, names, fun, ..., .envir = parent.frame()) {
   })
 
   invisible(env)
+}
+
+# Reading values, as as.list() does, would evaluate active bindings and force promises.
+# Names starting with a dot are skipped, as as.list() did, to keep the set of detected collisions.
+existing_names <- function(env) {
+  grep("^[.]", names(env), value = TRUE, invert = TRUE)
 }
 
 check_names <- function(names) {

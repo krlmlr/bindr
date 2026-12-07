@@ -1,5 +1,78 @@
 <!-- NEWS.md is maintained by https://fledge.cynkra.com, contributors should not edit this file -->
 
+# bindr 0.1.3.9024 (2026-12-03)
+
+## Chore
+
+- Auto-update from GitHub Actions (#105).
+
+
+# bindr 0.1.3.9023 (2026-11-27)
+
+## Chore
+
+- Tidy DESCRIPTION with usethis::use_tidy_description() (#103).
+
+## Continuous integration
+
+- Sync the workflows with cynkra/cynkratemplate (#102).
+
+
+# bindr 0.1.3.9022 (2026-11-27)
+
+## Continuous integration
+
+- Sync the workflows with cynkra/cynkratemplate (#100).
+
+
+# bindr 0.1.3.9021 (2026-10-10)
+
+## Chore
+
+- Auto-update from GitHub Actions (#98).
+
+
+# bindr 0.1.3.9020 (2026-09-27)
+
+## Continuous integration
+
+- Run coverage checks after pkgdown push.
+
+## Uncategorized
+
+- Feat(ci): Render `README.md` and `index.md` in CI (cynkra/cynkratemplate#118).
+
+
+# bindr 0.1.3.9019 (2026-09-26)
+
+- Refactor(ci): Serve the revdep scripts with the actions instead of copying them (cynkra/cynkratemplate#149).
+
+- Feat(ci): Run R-hub checks on every `cran-*` push, through `rhub-setup` and `rhub-check` actions (cynkra/cynkratemplate#145).
+
+- Feat(ci): Report coverage on pull requests from this repository (cynkra/cynkratemplate#146).
+
+- Ci: Bound every job with `timeout-minutes` (cynkra/cynkratemplate#144).
+
+- Fix(revdep2): Let a slice with no packages check nothing instead of failing (cynkra/cynkratemplate#150).
+
+- Feat: Build a binary package in every check job and share it as an artifact (cynkra/cynkratemplate#141).
+
+- Fix(ci): Collect the fleet's workflow fixes after the move to central actions (cynkra/cynkratemplate#139).
+
+
+# bindr 0.1.3.9018 (2026-09-26)
+
+## Documentation
+
+- Break lines at meaning boundaries (#91).
+
+- Point the coverage badge at the branch that exists (#88).
+
+- Harmonize README and pkgdown front page rendering (#89).
+
+- Use `pak::pak()` for the development install (#86).
+
+
 # bindr 0.1.3.9017 (2026-09-13)
 
 ## Chore

@@ -25,9 +25,9 @@ and an arbitrary number of additional arguments.
 
 bindr aims to:
 
-- Add exactly one thing to `makeActiveBinding()`:
+- Add exactly one thing to [`makeActiveBinding()`](https://rdrr.io/r/base/bindenv.html):
   the bound function receives the name of the binding, plus any further arguments, named or unnamed.
-- Fill a fresh environment with such bindings through `create_env()`, or add them to an existing one through `populate_env()`.
+- Fill a fresh environment with such bindings through [`create_env()`](https://krlmlr.github.io/bindr/reference/create_env.html), or add them to an existing one through [`populate_env()`](https://krlmlr.github.io/bindr/reference/create_env.html).
 - Leave the caller in control of the surroundings:
   `.envir` says where the binding function is evaluated, `.enclos` becomes the parent of the new environment.
 - Cost nothing to depend on: base R only, no imports and no compiled code.
@@ -37,7 +37,7 @@ It is explicitly not trying to:
 - Create writable bindings.
   Assigning to one raises an error, since a binding computes a value rather than storing one.
 - Replace what is already there.
-  `populate_env()` stops instead of shadowing a variable or binding that the target environment already has.
+  [`populate_env()`](https://krlmlr.github.io/bindr/reference/create_env.html) stops instead of shadowing a variable or binding that the target environment already has.
 - Reach into C++ itself.
   The bound function has to be an R function, and bindrcpp builds the C++ interface on top of bindr.
 - Grow past the two functions it has exported since the first release; the package is marked stable.
@@ -100,38 +100,12 @@ Bindings can also be added to existing environments:
 
 ``` r
 populate_env(env, LETTERS, append_random, "+")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
 env$a
 #> Evaluating append_random(sep = "-")
-#> [1] "a-q"
+#> [1] "a-g"
 env$Z
 #> Evaluating append_random(sep = "+")
-#> [1] "Z+c"
+#> [1] "Z+j"
 ```
 
 ## Further properties
@@ -153,7 +127,7 @@ env2$b
 #> NULL
 get("b", env2)
 #> Evaluating append_random(sep = "-")
-#> [1] "b-t"
+#> [1] "b-h"
 ```
 
 The bindings by default have access to the calling environment:

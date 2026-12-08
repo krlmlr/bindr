@@ -44,3 +44,23 @@ test_that("create_env() with local function", {
   expect_equal(length(ls(env)), length(letters))
   expect_error(env$a <- "a", "read-only")
 })
+
+test_that("create_env() with names that start with a dot", {
+  env <- create_env(c(".a", "b"), toupper)
+  expect_equal(env$.a, ".A")
+  expect_equal(env$b, "B")
+  expect_equal(sort(names(env)), c(".a", "b"))
+})
+
+test_that("create_env() with duplicated names", {
+  expect_error(
+    create_env(c("a", "a"), identity),
+    "Not creating bindings for duplicated names: a",
+    fixed = TRUE
+  )
+  expect_error(
+    create_env(list(quote(.a), quote(.a)), identity),
+    "Not creating bindings for duplicated names: .a",
+    fixed = TRUE
+  )
+})

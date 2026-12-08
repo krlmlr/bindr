@@ -41,7 +41,6 @@ It is explicitly not trying to:
   `populate_env()` stops instead of shadowing a variable or binding that the target environment already has.
 - Reach into C++ itself.
   The bound function has to be an R function, and bindrcpp builds the C++ interface on top of bindr.
-- Grow past the two functions it has exported since the first release; the package is marked stable.
 
 ## Installation
 

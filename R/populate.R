@@ -9,8 +9,12 @@
 #'   The function will be called with the binding name as first argument (unnamed),
 #'   and `...` as additional arguments
 #' @param ... Additional arguments to `fun`
-#' @param .envir The [environment] in which `fun` will be executed,
-#'   important if `fun` calls other functions that are not globally visible
+#' @param .envir An [environment] that is an ancestor of the environment from which `fun` is called.
+#'   Lookups from the caller of `fun` that follow inheritance, such as [eval.parent()], can reach objects in `.envir`.
+#'   Internal variables of the same name can mask them.
+#'   `.envir` does not change where `fun` finds the functions and variables it uses.
+#'   As for any R function, this is the environment in which `fun` was defined.
+#'   To let `fun` use helpers, define it where they are visible or set its [environment()].
 #' @param .enclos The enclosing environment (`parent.env`) for the newly created environment
 #' @export
 #'

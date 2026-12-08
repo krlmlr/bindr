@@ -30,7 +30,7 @@ bindr aims to:
   the bound function receives the name of the binding, plus any further arguments, named or unnamed.
 - Fill a fresh environment with such bindings through `create_env()`, or add them to an existing one through `populate_env()`.
 - Leave the caller in control of the surroundings:
-  `.envir` says where the binding function is evaluated, `.enclos` becomes the parent of the new environment.
+  `.envir` is the environment from which the binding function is called, `.enclos` becomes the parent of the new environment.
 - Cost nothing to depend on: base R only, no imports and no compiled code.
 
 It is explicitly not trying to:

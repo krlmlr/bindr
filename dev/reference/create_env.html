@@ -80,8 +80,12 @@ and <code>...</code> as additional arguments</p></dd>
 
 
 <dt id="arg--envir">.envir<a class="anchor" aria-label="anchor" href="#arg--envir"></a></dt>
-<dd><p>The <a href="https://rdrr.io/r/base/environment.html" class="external-link">environment</a> in which <code>fun</code> will be executed,
-important if <code>fun</code> calls other functions that are not globally visible</p></dd>
+<dd><p>An <a href="https://rdrr.io/r/base/environment.html" class="external-link">environment</a> that is an ancestor of the environment from which <code>fun</code> is called.
+Lookups from the caller of <code>fun</code> that follow inheritance, such as <code><a href="https://rdrr.io/r/base/eval.html" class="external-link">eval.parent()</a></code>, can reach objects in <code>.envir</code>.
+Internal variables of the same name can mask them.
+<code>.envir</code> does not change where <code>fun</code> finds the functions and variables it uses.
+As for any R function, this is the environment in which <code>fun</code> was defined.
+To let <code>fun</code> use helpers, define it where they are visible or set its <code><a href="https://rdrr.io/r/base/environment.html" class="external-link">environment()</a></code>.</p></dd>
 
 
 <dt id="arg--enclos">.enclos<a class="anchor" aria-label="anchor" href="#arg--enclos"></a></dt>

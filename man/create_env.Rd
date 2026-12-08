@@ -19,8 +19,15 @@ and \code{...} as additional arguments}
 
 \item{...}{Additional arguments to \code{fun}}
 
-\item{.envir}{The \link{environment} in which \code{fun} will be executed,
-important if \code{fun} calls other functions that are not globally visible}
+\item{.envir}{The \link{environment} from which \code{fun} is called.
+The call to \code{fun} is evaluated in an internal environment that inherits from \code{.envir},
+so code in \code{fun} that inspects its caller, such as \code{\link[=parent.frame]{parent.frame()}} or \code{\link[=eval.parent]{eval.parent()}},
+finds the objects of \code{.envir} there.
+It does not change where \code{fun} looks up the functions and variables it uses.
+As for any R function, these are found in the environment in which \code{fun} was defined.
+To let \code{fun} use objects that are not globally visible,
+define \code{fun} where they are visible or set its \code{\link[=environment]{environment()}}.
+\code{.envir} must give access to the base R functions, which rules out \code{\link[=emptyenv]{emptyenv()}}.}
 
 \item{.enclos}{The enclosing environment (\code{parent.env}) for the newly created environment}
 

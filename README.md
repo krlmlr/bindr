@@ -79,38 +79,12 @@ Bindings can also be added to existing environments:
 
 ``` r
 populate_env(env, LETTERS, append_random, "+")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
-#> Evaluating append_random(sep = "-")
 env$a
 #> Evaluating append_random(sep = "-")
-#> [1] "a-q"
+#> [1] "a-g"
 env$Z
 #> Evaluating append_random(sep = "+")
-#> [1] "Z+c"
+#> [1] "Z+j"
 ```
 
 ## Further properties
@@ -132,7 +106,7 @@ env2$b
 #> NULL
 get("b", env2)
 #> Evaluating append_random(sep = "-")
-#> [1] "b-t"
+#> [1] "b-h"
 ```
 
 The bindings by default have access to the calling environment:

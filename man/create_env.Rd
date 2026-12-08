@@ -30,6 +30,12 @@ important if \code{fun} calls other functions that are not globally visible}
 Leverages \link[base:bindenv]{makeActiveBinding()} by allowing parametrized functions
 that take the name of the binding and an arbitrary number of additional arguments.
 }
+\details{
+Existing variables and bindings are never replaced.
+It is an error if a name already exists in \code{env}, including names that start with a dot,
+or if a name is given more than once.
+In both cases, no binding is created.
+}
 \examples{
 env <- create_env(letters, paste0, "-lowercase")
 env$a

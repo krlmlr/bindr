@@ -96,6 +96,13 @@ To let <code>fun</code> use helpers, define it where they are visible or set its
 <dd><p>An environment</p></dd>
 
 </dl></div>
+    <div id="details">
+    <h2>Details</h2>
+    <p>Existing variables and bindings are never replaced.
+It is an error if a name already exists in <code>env</code>, including names that start with a dot,
+or if a name is given more than once.
+In both cases, no binding is created.</p>
+    </div>
 
     <div id="ref-examples">
     <h2>Examples</h2>

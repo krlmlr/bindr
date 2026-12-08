@@ -3,6 +3,11 @@
 #' Leverages [makeActiveBinding()][base::bindenv] by allowing parametrized functions
 #' that take the name of the binding and an arbitrary number of additional arguments.
 #'
+#' Existing variables and bindings are never replaced.
+#' It is an error if a name already exists in `env`, including names that start with a dot,
+#' or if a name is given more than once.
+#' In both cases, no binding is created.
+#'
 #' @param names A [name], or a list of names, or a character vector;
 #'   in the latter case the names are mangled if they are not representable in the native encoding
 #' @param fun A [function] with at least one argument, which will be called to compute the value of a binding.
@@ -37,11 +42,19 @@ create_env <- function(names, fun, ..., .envir = parent.frame(), .enclos = paren
 #' @export
 populate_env <- function(env, names, fun, ..., .envir = parent.frame()) {
   names <- check_names(names)
+  chr_names <- vapply(names, as.character, character(1L))
 
-  collisions <- fast_intersect(
-    vapply(names, as.character, character(1L)),
-    existing_names(env)
-  )
+  duplicates <- unique(chr_names[duplicated(chr_names)])
+  if (length(duplicates) > 0) {
+    stop(
+      "Not creating bindings for duplicated names: ",
+      paste(utils::head(duplicates, 6), collapse = ", ")
+    )
+  }
+
+  # Only the names are read: reading values, as as.list() does,
+  # would evaluate active bindings and force promises.
+  collisions <- fast_intersect(chr_names, names(env))
   if (length(collisions) > 0) {
     stop(
       "Not creating bindings for existing variables: ",
@@ -56,12 +69,6 @@ populate_env <- function(env, names, fun, ..., .envir = parent.frame()) {
   })
 
   invisible(env)
-}
-
-# Reading values, as as.list() does, would evaluate active bindings and force promises.
-# Names starting with a dot are skipped, as as.list() did, to keep the set of detected collisions.
-existing_names <- function(env) {
-  grep("^[.]", names(env), value = TRUE, invert = TRUE)
 }
 
 check_names <- function(names) {

@@ -30,6 +30,11 @@ To let \code{fun} use helpers, define it where they are visible or set its \code
 
 \item{env}{An environment}
 }
+\value{
+\code{create_env()} returns the newly created environment.
+\code{populate_env()} returns \code{env}, the environment it was given, invisibly.
+Both environments contain the new active bindings.
+}
 \description{
 Leverages \link[base:bindenv]{makeActiveBinding()} by allowing parametrized functions
 that take the name of the binding and an arbitrary number of additional arguments.

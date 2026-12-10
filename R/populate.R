@@ -21,6 +21,10 @@
 #'   As for any R function, this is the environment in which `fun` was defined.
 #'   To let `fun` use helpers, define it where they are visible or set its [environment()].
 #' @param .enclos The enclosing environment (`parent.env`) for the newly created environment
+#' @return
+#' `create_env()` returns the newly created environment.
+#' `populate_env()` returns `env`, the environment it was given, invisibly.
+#' Both environments contain the new active bindings.
 #' @export
 #'
 #' @examples

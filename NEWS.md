@@ -1,5 +1,9 @@
 <!-- NEWS.md is maintained by https://fledge.cynkra.com, contributors should not edit this file -->
 
+# bindr (development version)
+
+Changes since v0.2.0: <https://github.com/krlmlr/bindr/compare/v0.2.0...main>
+
 # bindr 0.2.0 (2026-12-10)
 
 ## Breaking changes

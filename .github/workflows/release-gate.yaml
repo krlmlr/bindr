@@ -3,7 +3,6 @@
 # It fails on what CRAN requires, reports on what CRAN expects, and keeps one comment on the checklist pull request.
 # Dispatch it by hand on the release branch:
 # `gh workflow run release-gate.yaml --repo krlmlr/bindr --ref <branch>`.
-# Only on krlmlr/bindr: in a fork, the job is skipped.
 on:
   workflow_dispatch:
 
@@ -13,7 +12,6 @@ permissions: {}
 
 jobs:
   gate:
-    if: github.repository == 'krlmlr/bindr'
     uses: krlmlr/r-release-actions/.github/workflows/release-gate.yaml@main
     permissions:
       actions: read

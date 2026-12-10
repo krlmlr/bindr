@@ -1,6 +1,6 @@
 <!-- NEWS.md is maintained by https://fledge.cynkra.com, contributors should not edit this file -->
 
-# bindr 0.2.0
+# bindr 0.2.0 (2026-12-10)
 
 ## Breaking changes
 

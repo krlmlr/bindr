@@ -8,7 +8,6 @@
 ^README_cache$
 ^tic\.R$
 ^_pkgdown\.yml$
-^cran-comments\.md$
 ^docs$
 ^\.github$
 ^revdep$

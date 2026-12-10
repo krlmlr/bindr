@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">bindr</a>
-        <span class="version label label-danger" data-toggle="tooltip" data-placement="bottom" title="In-development version">0.1.3.9024</span>
+        <span class="version label label-danger" data-toggle="tooltip" data-placement="bottom" title="In-development version">0.2.0.9000</span>
       </span>
     </div>
 
@@ -48,252 +48,30 @@
     </div>
 
     <div class="section level2">
-<h2 class="page-header" data-toc-text="0.1.3.9024" id="bindr-0139024-2026-12-03">bindr 0.1.3.9024 (2026-12-03)<a class="anchor" aria-label="anchor" href="#bindr-0139024-2026-12-03"></a></h2>
-<div class="section level3">
-<h3 id="chore-0-1-3-9024">Chore<a class="anchor" aria-label="anchor" href="#chore-0-1-3-9024"></a></h3>
-<ul><li>Auto-update from GitHub Actions (<a href="https://github.com/krlmlr/bindr/issues/105" class="external-link">#105</a>).</li>
-</ul></div>
+<h2 class="page-header" data-toc-text="development version" id="bindr-development-version">bindr (development version)<a class="anchor" aria-label="anchor" href="#bindr-development-version"></a></h2>
+<p>Changes since v0.2.0: <a href="https://github.com/krlmlr/bindr/compare/v0.2.0...main" class="external-link uri">https://github.com/krlmlr/bindr/compare/v0.2.0...main</a></p>
 </div>
     <div class="section level2">
-<h2 class="page-header" data-toc-text="0.1.3.9023" id="bindr-0139023-2026-11-27">bindr 0.1.3.9023 (2026-11-27)<a class="anchor" aria-label="anchor" href="#bindr-0139023-2026-11-27"></a></h2>
+<h2 class="page-header" data-toc-text="0.2.0" id="bindr-020-2026-12-10">bindr 0.2.0 (2026-12-10)<a class="anchor" aria-label="anchor" href="#bindr-020-2026-12-10"></a></h2>
 <div class="section level3">
-<h3 id="chore-0-1-3-9023">Chore<a class="anchor" aria-label="anchor" href="#chore-0-1-3-9023"></a></h3>
-<ul><li>Tidy DESCRIPTION with usethis::use_tidy_description() (<a href="https://github.com/krlmlr/bindr/issues/103" class="external-link">#103</a>).</li>
-</ul></div>
-<div class="section level3">
-<h3 id="continuous-integration-0-1-3-9023">Continuous integration<a class="anchor" aria-label="anchor" href="#continuous-integration-0-1-3-9023"></a></h3>
-<ul><li>Sync the workflows with cynkra/cynkratemplate (<a href="https://github.com/krlmlr/bindr/issues/102" class="external-link">#102</a>).</li>
-</ul></div>
-</div>
-    <div class="section level2">
-<h2 class="page-header" data-toc-text="0.1.3.9022" id="bindr-0139022-2026-11-27">bindr 0.1.3.9022 (2026-11-27)<a class="anchor" aria-label="anchor" href="#bindr-0139022-2026-11-27"></a></h2>
-<div class="section level3">
-<h3 id="continuous-integration-0-1-3-9022">Continuous integration<a class="anchor" aria-label="anchor" href="#continuous-integration-0-1-3-9022"></a></h3>
-<ul><li>Sync the workflows with cynkra/cynkratemplate (<a href="https://github.com/krlmlr/bindr/issues/100" class="external-link">#100</a>).</li>
-</ul></div>
-</div>
-    <div class="section level2">
-<h2 class="page-header" data-toc-text="0.1.3.9021" id="bindr-0139021-2026-10-10">bindr 0.1.3.9021 (2026-10-10)<a class="anchor" aria-label="anchor" href="#bindr-0139021-2026-10-10"></a></h2>
-<div class="section level3">
-<h3 id="chore-0-1-3-9021">Chore<a class="anchor" aria-label="anchor" href="#chore-0-1-3-9021"></a></h3>
-<ul><li>Auto-update from GitHub Actions (<a href="https://github.com/krlmlr/bindr/issues/98" class="external-link">#98</a>).</li>
-</ul></div>
-</div>
-    <div class="section level2">
-<h2 class="page-header" data-toc-text="0.1.3.9020" id="bindr-0139020-2026-09-27">bindr 0.1.3.9020 (2026-09-27)<a class="anchor" aria-label="anchor" href="#bindr-0139020-2026-09-27"></a></h2>
-<div class="section level3">
-<h3 id="continuous-integration-0-1-3-9020">Continuous integration<a class="anchor" aria-label="anchor" href="#continuous-integration-0-1-3-9020"></a></h3>
-<ul><li>Run coverage checks after pkgdown push.</li>
+<h3 id="breaking-changes-0-2-0">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-0-2-0"></a></h3>
+<ul><li>
+<p><code><a href="../reference/create_env.html">populate_env()</a></code> and <code><a href="../reference/create_env.html">create_env()</a></code> now stop when an existing name starts with a dot, and when a name is given more than once. Before, such a call silently replaced a binding, against the documented promise never to overwrite (<a href="https://github.com/krlmlr/bindr/issues/115" class="external-link">#115</a>).</p>
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/create_env.html">create_env</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"a"</span>, <span class="st">"a"</span><span class="op">)</span>, <span class="va">paste0</span>, <span class="st">"-x"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Error in populate_env(env = env, names = names, fun = fun, ..., .envir = .envir) :</span></span>
+<span><span class="co">#&gt;   Not creating bindings for duplicated names: a</span></span></code></pre></div>
+</li>
 </ul></div>
 <div class="section level3">
-<h3 id="uncategorized-0-1-3-9020">Uncategorized<a class="anchor" aria-label="anchor" href="#uncategorized-0-1-3-9020"></a></h3>
-<ul><li>Feat(ci): Render <code>README.md</code> and <code>index.md</code> in CI (cynkra/cynkratemplate#118).</li>
-</ul></div>
-</div>
-    <div class="section level2">
-<h2 class="page-header" data-toc-text="0.1.3.9019" id="bindr-0139019-2026-09-26">bindr 0.1.3.9019 (2026-09-26)<a class="anchor" aria-label="anchor" href="#bindr-0139019-2026-09-26"></a></h2>
-<ul><li><p>Refactor(ci): Serve the revdep scripts with the actions instead of copying them (cynkra/cynkratemplate#149).</p></li>
-<li><p>Feat(ci): Run R-hub checks on every <code>cran-*</code> push, through <code>rhub-setup</code> and <code>rhub-check</code> actions (cynkra/cynkratemplate#145).</p></li>
-<li><p>Feat(ci): Report coverage on pull requests from this repository (cynkra/cynkratemplate#146).</p></li>
-<li><p>Ci: Bound every job with <code>timeout-minutes</code> (cynkra/cynkratemplate#144).</p></li>
-<li><p>Fix(revdep2): Let a slice with no packages check nothing instead of failing (cynkra/cynkratemplate#150).</p></li>
-<li><p>Feat: Build a binary package in every check job and share it as an artifact (cynkra/cynkratemplate#141).</p></li>
-<li><p>Fix(ci): Collect the fleet’s workflow fixes after the move to central actions (cynkra/cynkratemplate#139).</p></li>
-</ul></div>
-    <div class="section level2">
-<h2 class="page-header" data-toc-text="0.1.3.9018" id="bindr-0139018-2026-09-26">bindr 0.1.3.9018 (2026-09-26)<a class="anchor" aria-label="anchor" href="#bindr-0139018-2026-09-26"></a></h2>
-<div class="section level3">
-<h3 id="documentation-0-1-3-9018">Documentation<a class="anchor" aria-label="anchor" href="#documentation-0-1-3-9018"></a></h3>
-<ul><li><p>Break lines at meaning boundaries (<a href="https://github.com/krlmlr/bindr/issues/91" class="external-link">#91</a>).</p></li>
-<li><p>Point the coverage badge at the branch that exists (<a href="https://github.com/krlmlr/bindr/issues/88" class="external-link">#88</a>).</p></li>
-<li><p>Harmonize README and pkgdown front page rendering (<a href="https://github.com/krlmlr/bindr/issues/89" class="external-link">#89</a>).</p></li>
-<li><p>Use <code><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak::pak()</a></code> for the development install (<a href="https://github.com/krlmlr/bindr/issues/86" class="external-link">#86</a>).</p></li>
-</ul></div>
-</div>
-    <div class="section level2">
-<h2 class="page-header" data-toc-text="0.1.3.9017" id="bindr-0139017-2026-09-13">bindr 0.1.3.9017 (2026-09-13)<a class="anchor" aria-label="anchor" href="#bindr-0139017-2026-09-13"></a></h2>
-<div class="section level3">
-<h3 id="chore-0-1-3-9017">Chore<a class="anchor" aria-label="anchor" href="#chore-0-1-3-9017"></a></h3>
-<ul><li>Remove Copilot setup steps.</li>
+<h3 id="bug-fixes-0-2-0">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-2-0"></a></h3>
+<ul><li>
+<code><a href="../reference/create_env.html">populate_env()</a></code> no longer evaluates the active bindings and promises that already exist in the environment when it checks for name collisions (<a href="https://github.com/krlmlr/bindr/issues/111" class="external-link">#111</a>).</li>
 </ul></div>
 <div class="section level3">
-<h3 id="uncategorized-0-1-3-9017">Uncategorized<a class="anchor" aria-label="anchor" href="#uncategorized-0-1-3-9017"></a></h3>
-<ul><li><p>Refactor(ci): Serve the actions from this repository instead of copying them (cynkra/cynkratemplate#121).</p></li>
-<li><p>Refactor(ci): Move every script out of the workflows and into a named action (cynkra/cynkratemplate#120).</p></li>
-<li><p>Refactor(ci): Make an action of what the workflows say more than once.</p></li>
-<li><p>Refactor(ci): Move every script that could change out of the workflows.</p></li>
-<li><p>Refactor(ci): Extract the last three scripts, which only a named action can hold.</p></li>
-<li><p>Fix(ci): Keep the raw name expression out of the running job’s step list (cynkra/cynkratemplate#119).</p></li>
-<li><p>Fix(fledge): Push the bump to the default branch wherever that is allowed (cynkra/cynkratemplate#117).</p></li>
-<li><p>Fix(ci): Make a failing <code>rcc</code> run say what failed, and link to it (cynkra/cynkratemplate#115).</p></li>
-<li><p>Fix(ci): Exempt deprecation warnings from the roxygenize warning gate (cynkra/cynkratemplate#114).</p></li>
-</ul></div>
-</div>
-    <div class="section level2">
-<h2 class="page-header" data-toc-text="0.1.3.9016" id="bindr-0139016-2026-09-13">bindr 0.1.3.9016 (2026-09-13)<a class="anchor" aria-label="anchor" href="#bindr-0139016-2026-09-13"></a></h2>
-<div class="section level3">
-<h3 id="features-0-1-3-9016">Features<a class="anchor" aria-label="anchor" href="#features-0-1-3-9016"></a></h3>
-<div class="section level4">
-<h4 id="ci-0-1-3-9016">ci<a class="anchor" aria-label="anchor" href="#ci-0-1-3-9016"></a></h4>
-<ul><li>Align the <code>revdep2</code>, <code>revdep4</code> and <code>revdepx</code> subsystems with <code>rigraph</code>.</li>
-</ul></div>
-</div>
-<div class="section level3">
-<h3 id="uncategorized-0-1-3-9016">Uncategorized<a class="anchor" aria-label="anchor" href="#uncategorized-0-1-3-9016"></a></h3>
-<ul><li><p>Perf(revdepx): Compile the revdeps’ checks through ccache.</p></li>
-<li><p>Fix(ci): Survive an archived CRAN package, and install it from where it still lives.</p></li>
-<li><p>Ci: Fail the roxygenize step on roxygen2 warnings (<a href="https://github.com/krlmlr/bindr/issues/111" class="external-link">#111</a>).</p></li>
-</ul></div>
-</div>
-    <div class="section level2">
-<h2 class="page-header" data-toc-text="0.1.3.9015" id="bindr-0139015-2026-09-05">bindr 0.1.3.9015 (2026-09-05)<a class="anchor" aria-label="anchor" href="#bindr-0139015-2026-09-05"></a></h2>
-<div class="section level3">
-<h3 id="bug-fixes-0-1-3-9015">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-1-3-9015"></a></h3>
-<div class="section level4">
-<h4 id="ci-0-1-3-9015">ci<a class="anchor" aria-label="anchor" href="#ci-0-1-3-9015"></a></h4>
-<ul><li>Backport kit fixes from <code>rigraph</code>, <code>duckdb-r</code> and <code>dm</code>.</li>
-</ul></div>
-</div>
-</div>
-    <div class="section level2">
-<h2 class="page-header" data-toc-text="0.1.3.9014" id="bindr-0139014-2026-08-08">bindr 0.1.3.9014 (2026-08-08)<a class="anchor" aria-label="anchor" href="#bindr-0139014-2026-08-08"></a></h2>
-<div class="section level3">
-<h3 id="continuous-integration-0-1-3-9014">Continuous integration<a class="anchor" aria-label="anchor" href="#continuous-integration-0-1-3-9014"></a></h3>
-<ul><li><p>Wrap the commit status update into an action.</p></li>
-<li><p>Route ccache through one-word compiler wrappers on Unix.</p></li>
-<li><p>Name every step and restore the log entry <code>setup-pandoc</code> swallows.</p></li>
-</ul></div>
-</div>
-    <div class="section level2">
-<h2 class="page-header" data-toc-text="0.1.3.9013" id="bindr-0139013-2026-08-06">bindr 0.1.3.9013 (2026-08-06)<a class="anchor" aria-label="anchor" href="#bindr-0139013-2026-08-06"></a></h2>
-<div class="section level3">
-<h3 id="continuous-integration-0-1-3-9013">Continuous integration<a class="anchor" aria-label="anchor" href="#continuous-integration-0-1-3-9013"></a></h3>
-<ul><li>Add sharded <code>revdep2</code> workflow.</li>
-</ul></div>
-<div class="section level3">
-<h3 id="uncategorized-0-1-3-9013">Uncategorized<a class="anchor" aria-label="anchor" href="#uncategorized-0-1-3-9013"></a></h3>
-<ul><li><p>Ci: Harden <code>workflow_run</code> workflows against untrusted pull requests (<a href="https://github.com/krlmlr/bindr/issues/106" class="external-link">#106</a>).</p></li>
-<li><p>Ci: Pin third-party actions to commits and let Renovate keep them pinned (<a href="https://github.com/krlmlr/bindr/issues/105" class="external-link">#105</a>).</p></li>
-</ul></div>
-</div>
-    <div class="section level2">
-<h2 class="page-header" data-toc-text="0.1.3.9012" id="bindr-0139012-2026-08-05">bindr 0.1.3.9012 (2026-08-05)<a class="anchor" aria-label="anchor" href="#bindr-0139012-2026-08-05"></a></h2>
-<div class="section level3">
-<h3 id="chore-0-1-3-9012">Chore<a class="anchor" aria-label="anchor" href="#chore-0-1-3-9012"></a></h3>
-<ul><li>Auto-update from GitHub Actions (<a href="https://github.com/krlmlr/bindr/issues/81" class="external-link">#81</a>).</li>
-</ul></div>
-<div class="section level3">
-<h3 id="continuous-integration-0-1-3-9012">Continuous integration<a class="anchor" aria-label="anchor" href="#continuous-integration-0-1-3-9012"></a></h3>
-<ul><li>Remove unused pr-commands workflow.</li>
-</ul></div>
-<div class="section level3">
-<h3 id="uncategorized-0-1-3-9012">Uncategorized<a class="anchor" aria-label="anchor" href="#uncategorized-0-1-3-9012"></a></h3>
-<ul><li><p>Ci: Give every workflow and job an explicit <code>permissions</code> block (<a href="https://github.com/krlmlr/bindr/issues/103" class="external-link">#103</a>).</p></li>
-<li><p>Ci: Pass workflow context through the environment, not into script text (<a href="https://github.com/krlmlr/bindr/issues/102" class="external-link">#102</a>).</p></li>
-<li><p>Ci: Add a Windows arm64 (<code>windows-11-arm</code>) check on R-release (<a href="https://github.com/krlmlr/bindr/issues/99" class="external-link">#99</a>).</p></li>
-</ul></div>
-</div>
-    <div class="section level2">
-<h2 class="page-header" data-toc-text="0.1.3.9011" id="bindr-0139011-2026-07-28">bindr 0.1.3.9011 (2026-07-28)<a class="anchor" aria-label="anchor" href="#bindr-0139011-2026-07-28"></a></h2>
-<ul><li><p>Ci: Run all smoke-test checks even when one fails (<a href="https://github.com/krlmlr/bindr/issues/97" class="external-link">#97</a>).</p></li>
-<li><p>Ci: Apply matrix <code>env</code> vars in the workflow, not in custom actions (<a href="https://github.com/krlmlr/bindr/issues/95" class="external-link">#95</a>).</p></li>
-<li><p>Ci: Link the responsible workflow run in snapshot update PRs (<a href="https://github.com/krlmlr/bindr/issues/96" class="external-link">#96</a>).</p></li>
-</ul></div>
-    <div class="section level2">
-<h2 class="page-header" data-toc-text="0.1.3.9010" id="bindr-0139010-2026-07-25">bindr 0.1.3.9010 (2026-07-25)<a class="anchor" aria-label="anchor" href="#bindr-0139010-2026-07-25"></a></h2>
-<div class="section level3">
-<h3 id="continuous-integration-0-1-3-9010">Continuous integration<a class="anchor" aria-label="anchor" href="#continuous-integration-0-1-3-9010"></a></h3>
-<ul><li>Lock down <code>format-suggest</code> egress (audit → block).</li>
-</ul></div>
-</div>
-    <div class="section level2">
-<h2 class="page-header" data-toc-text="0.1.3.9009" id="bindr-0139009-2026-07-24">bindr 0.1.3.9009 (2026-07-24)<a class="anchor" aria-label="anchor" href="#bindr-0139009-2026-07-24"></a></h2>
-<div class="section level3">
-<h3 id="bug-fixes-0-1-3-9009">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-1-3-9009"></a></h3>
-<div class="section level4">
-<h4 id="ci-0-1-3-9009">ci<a class="anchor" aria-label="anchor" href="#ci-0-1-3-9009"></a></h4>
-<ul><li>Emit empty package matrix when there are no (rev)deps.</li>
-</ul></div>
-</div>
-<div class="section level3">
-<h3 id="uncategorized-0-1-3-9009">Uncategorized<a class="anchor" aria-label="anchor" href="#uncategorized-0-1-3-9009"></a></h3>
-<ul><li>Ci: Harden <code>format-suggest</code> against <code>pull_request_target</code> pwn requests (<a href="https://github.com/krlmlr/bindr/issues/93" class="external-link">#93</a>).</li>
-</ul></div>
-</div>
-    <div class="section level2">
-<h2 class="page-header" data-toc-text="0.1.3.9008" id="bindr-0139008-2026-07-22">bindr 0.1.3.9008 (2026-07-22)<a class="anchor" aria-label="anchor" href="#bindr-0139008-2026-07-22"></a></h2>
-<div class="section level3">
-<h3 id="continuous-integration-0-1-3-9008">Continuous integration<a class="anchor" aria-label="anchor" href="#continuous-integration-0-1-3-9008"></a></h3>
-<ul><li><p>Run on Ubuntu 26.04.</p></li>
-<li><p>Align workflows with template.</p></li>
-</ul></div>
-</div>
-    <div class="section level2">
-<h2 class="page-header" data-toc-text="0.1.3.9007" id="bindr-0139007-2026-05-24">bindr 0.1.3.9007 (2026-05-24)<a class="anchor" aria-label="anchor" href="#bindr-0139007-2026-05-24"></a></h2>
-<div class="section level3">
-<h3 id="continuous-integration-0-1-3-9007">Continuous integration<a class="anchor" aria-label="anchor" href="#continuous-integration-0-1-3-9007"></a></h3>
-<ul><li><p>Update ccache-action reference.</p></li>
-<li><p>Bump action version.</p></li>
-</ul></div>
-</div>
-    <div class="section level2">
-<h2 class="page-header" data-toc-text="0.1.3.9006" id="bindr-0139006-2026-05-16">bindr 0.1.3.9006 (2026-05-16)<a class="anchor" aria-label="anchor" href="#bindr-0139006-2026-05-16"></a></h2>
-<ul><li>Ci: Unify fledge.yaml across cynkratemplate and fledge (<a href="https://github.com/krlmlr/bindr/issues/86" class="external-link">#86</a>).</li>
-</ul></div>
-    <div class="section level2">
-<h2 class="page-header" data-toc-text="0.1.3.9005" id="bindr-0139005-2026-05-14">bindr 0.1.3.9005 (2026-05-14)<a class="anchor" aria-label="anchor" href="#bindr-0139005-2026-05-14"></a></h2>
-<div class="section level3">
-<h3 id="chore-0-1-3-9005">Chore<a class="anchor" aria-label="anchor" href="#chore-0-1-3-9005"></a></h3>
-<ul><li>Add ccache to <code>.gitignore</code> and <code>.Rbuildignore</code>.</li>
-</ul></div>
-<div class="section level3">
-<h3 id="continuous-integration-0-1-3-9005">Continuous integration<a class="anchor" aria-label="anchor" href="#continuous-integration-0-1-3-9005"></a></h3>
-<ul><li><p>Create snapshot update PR against correct branch.</p></li>
-<li><p>Add reference to <code>/apply-patch</code> workflow in commit message.</p></li>
-<li><p>Clarify rationale for not deploying on schedule.</p></li>
-<li><p>Only run fledge on pushes to main.</p></li>
-<li><p>Tweak fledge workflow and ccache action.</p></li>
-</ul></div>
-</div>
-    <div class="section level2">
-<h2 class="page-header" data-toc-text="0.1.3.9004" id="bindr-0139004-2026-05-06">bindr 0.1.3.9004 (2026-05-06)<a class="anchor" aria-label="anchor" href="#bindr-0139004-2026-05-06"></a></h2>
-<div class="section level3">
-<h3 id="continuous-integration-0-1-3-9004">Continuous integration<a class="anchor" aria-label="anchor" href="#continuous-integration-0-1-3-9004"></a></h3>
-<ul><li><p>Cosmetics.</p></li>
-<li><p>Bump action versions.</p></li>
-<li><p>Install clang-format-21.</p></li>
-<li><p>Align fledge workflow.</p></li>
-<li><p>Harmonize.</p></li>
-</ul></div>
-</div>
-    <div class="section level2">
-<h2 class="page-header" data-toc-text="0.1.3.9003" id="bindr-0139003-2026-05-04">bindr 0.1.3.9003 (2026-05-04)<a class="anchor" aria-label="anchor" href="#bindr-0139003-2026-05-04"></a></h2>
-<div class="section level3">
-<h3 id="chore-0-1-3-9003">Chore<a class="anchor" aria-label="anchor" href="#chore-0-1-3-9003"></a></h3>
-<ul><li>Auto-update from GitHub Actions (<a href="https://github.com/krlmlr/bindr/issues/66" class="external-link">#66</a>).</li>
-</ul></div>
-</div>
-    <div class="section level2">
-<h2 class="page-header" data-toc-text="0.1.3.9002" id="bindr-0139002-2026-03-08">bindr 0.1.3.9002 (2026-03-08)<a class="anchor" aria-label="anchor" href="#bindr-0139002-2026-03-08"></a></h2>
-<div class="section level3">
-<h3 id="chore-0-1-3-9002">Chore<a class="anchor" aria-label="anchor" href="#chore-0-1-3-9002"></a></h3>
-<ul><li>Auto-update from GitHub Actions (<a href="https://github.com/krlmlr/bindr/issues/64" class="external-link">#64</a>).</li>
-</ul></div>
-</div>
-    <div class="section level2">
-<h2 class="page-header" data-toc-text="0.1.3.9001" id="bindr-0139001-2026-01-14">bindr 0.1.3.9001 (2026-01-14)<a class="anchor" aria-label="anchor" href="#bindr-0139001-2026-01-14"></a></h2>
-<div class="section level3">
-<h3 id="continuous-integration-0-1-3-9001">Continuous integration<a class="anchor" aria-label="anchor" href="#continuous-integration-0-1-3-9001"></a></h3>
-<ul><li><p>Fix comment (<a href="https://github.com/krlmlr/bindr/issues/62" class="external-link">#62</a>).</p></li>
-<li><p>Tweaks (<a href="https://github.com/krlmlr/bindr/issues/61" class="external-link">#61</a>).</p></li>
-<li><p>Test all R versions on branches that start with cran- (<a href="https://github.com/krlmlr/bindr/issues/60" class="external-link">#60</a>).</p></li>
-</ul></div>
-</div>
-    <div class="section level2">
-<h2 class="page-header" data-toc-text="0.1.3.9000" id="bindr-0139000-2025-12-02">bindr 0.1.3.9000 (2025-12-02)<a class="anchor" aria-label="anchor" href="#bindr-0139000-2025-12-02"></a></h2>
-<div class="section level3">
-<h3 id="fledge-0-1-3-9000">fledge<a class="anchor" aria-label="anchor" href="#fledge-0-1-3-9000"></a></h3>
-<ul><li>CRAN release v0.1.3 (<a href="https://github.com/krlmlr/bindr/issues/58" class="external-link">#58</a>).</li>
+<h3 id="documentation-0-2-0">Documentation<a class="anchor" aria-label="anchor" href="#documentation-0-2-0"></a></h3>
+<ul><li><p>The documentation of <code>.envir</code> now says what the argument does: it does not change where <code>fun</code> finds the functions and variables it uses (<a href="https://github.com/krlmlr/bindr/issues/114" class="external-link">#114</a>).</p></li>
+<li><p>The README states the goals and non-goals of the package (<a href="https://github.com/krlmlr/bindr/issues/92" class="external-link">#92</a>).</p></li>
 </ul></div>
 </div>
     <div class="section level2">

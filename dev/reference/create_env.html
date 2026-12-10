@@ -18,7 +18,7 @@ that take the name of the binding and an arbitrary number of additional argument
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">bindr</a>
-        <span class="version label label-danger" data-toggle="tooltip" data-placement="bottom" title="In-development version">0.1.3.9024</span>
+        <span class="version label label-danger" data-toggle="tooltip" data-placement="bottom" title="In-development version">0.2.0.9000</span>
       </span>
     </div>
 
@@ -96,6 +96,12 @@ To let <code>fun</code> use helpers, define it where they are visible or set its
 <dd><p>An environment</p></dd>
 
 </dl></div>
+    <div id="value">
+    <h2>Value</h2>
+    <p><code>create_env()</code> returns the newly created environment.
+<code>populate_env()</code> returns <code>env</code>, the environment it was given, invisibly.
+Both environments contain the new active bindings.</p>
+    </div>
     <div id="details">
     <h2>Details</h2>
     <p>Existing variables and bindings are never replaced.

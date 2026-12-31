@@ -4,7 +4,6 @@
 # commits the development bump and merges the release pull request.
 # A run without a draft release does nothing.
 # Nightly, and by hand with `gh workflow run release-status.yaml --repo krlmlr/bindr [-f dry-run=true]`.
-# Only on krlmlr/bindr: in a fork, the job is skipped.
 on:
   schedule:
     - cron: "17 4 * * *"
@@ -21,7 +20,6 @@ permissions: {}
 
 jobs:
   release-status:
-    if: github.repository == 'krlmlr/bindr'
     uses: krlmlr/r-release-actions/.github/workflows/release-status.yaml@main
     permissions:
       contents: write

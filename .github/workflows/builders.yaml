@@ -4,7 +4,6 @@
 # It builds nothing: it takes the tarball from a green run of R-CMD-check.yaml on the same commit.
 # Every upload is started by hand, because each one sends an email:
 # `gh workflow run builders.yaml --repo krlmlr/bindr --ref <branch> [-f queues="R-devel R-release"]`.
-# Only on krlmlr/bindr: in a fork, the job is skipped.
 on:
   workflow_dispatch:
     inputs:
@@ -23,7 +22,6 @@ permissions: {}
 
 jobs:
   builders:
-    if: github.repository == 'krlmlr/bindr'
     uses: krlmlr/r-release-actions/.github/workflows/builders.yaml@main
     permissions:
       actions: read
